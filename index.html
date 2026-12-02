@@ -15,6 +15,15 @@
         .orange-btn:hover { background-color: #e06b00; }
         .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2); }
         .logo-white { filter: brightness(0) invert(1); }
+        /* Hide number input arrows for a clean pill look */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-12">
@@ -89,9 +98,23 @@
 
         <!-- Report Table Section -->
         <div class="bg-white text-gray-800 rounded-xl card-shadow overflow-hidden border-2 border-gray-800 mb-8">
-            <div class="navy-header text-white px-6 py-3.5 flex justify-between items-center border-b-2 border-blue-800">
+            <div class="navy-header text-white px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 border-b-2 border-blue-800">
                 <h3 class="font-black text-sm tracking-wide uppercase">CASHPOR REGION BRANCH CONSULTATION REPORT</h3>
-                <span id="rowCount" class="text-xs bg-blue-900 px-3 py-1 rounded-full text-blue-200 border border-blue-500 font-bold">Showing 0 rows</span>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <label for="workingDaysInput" class="orange-btn text-white text-xs px-3.5 py-1.5 rounded-full border border-orange-300 font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow">
+                        <span>NO. OF WORKING DAYS:</span>
+                        <input
+                            type="number"
+                            id="workingDaysInput"
+                            min="1"
+                            step="1"
+                            value="1"
+                            oninput="updateWorkingDays(this.value)"
+                            class="w-11 text-center font-black bg-white text-gray-900 rounded-full px-1.5 py-0.5 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-200"
+                        >
+                    </label>
+                    <span id="rowCount" class="text-xs bg-blue-900 px-3.5 py-1.5 rounded-full text-blue-200 border border-blue-500 font-bold">Showing 0 regions</span>
+                </div>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse border-2 border-gray-800 text-center">
@@ -133,6 +156,7 @@
 
     <script>
         let globalRawData = [];
+        let workingDays = 1;
 
         let customAgentCounts = {
             "Jitendra": 5,
@@ -270,6 +294,16 @@
             renderDashboard();
         });
 
+        function updateWorkingDays(val) {
+            const parsed = parseFloat(val);
+            if (!isNaN(parsed) && parsed > 0) {
+                workingDays = parsed;
+            } else {
+                workingDays = 1;
+            }
+            renderDashboard();
+        }
+
         function updateAgentCount(dro, val) {
             const parsed = parseInt(val);
             if (!isNaN(parsed) && parsed > 0) {
@@ -283,6 +317,7 @@
         function renderDashboard() {
             const selectedDro = document.getElementById('filterDro').value;
             const selectedRegion = document.getElementById('filterRegion').value;
+            const activeDays = workingDays > 0 ? workingDays : 1;
 
             let droMap = {};
             Object.keys(droConfigs).forEach(dro => {
@@ -333,8 +368,8 @@
                 grandTotalGmeet += droTotalGmeet;
                 grandTotalCases += droTotalCases;
 
-                let droGmeetAvgPerAgent = agentCount > 0 ? (droTotalGmeet / agentCount).toFixed(2) : "0.00";
-                let droCasesAvgPerAgent = agentCount > 0 ? (droTotalCases / agentCount).toFixed(2) : "0.00";
+                let droGmeetAvgPerAgent = agentCount > 0 ? (droTotalGmeet / agentCount / activeDays).toFixed(2) : "0.00";
+                let droCasesAvgPerAgent = agentCount > 0 ? (droTotalCases / agentCount / activeDays).toFixed(2) : "0.00";
 
                 teamComparisonHTML += `
                     <div class="bg-white text-gray-900 rounded-xl p-4 border-2 border-gray-300 card-shadow relative overflow-hidden flex flex-col justify-between">
@@ -352,11 +387,11 @@
                         </div>
                         <div class="space-y-2">
                             <div class="bg-indigo-50 border border-indigo-200 p-2 rounded-lg text-center">
-                                <p class="text-[10px] font-black text-indigo-700 uppercase">Gmeet Avg / Agent</p>
+                                <p class="text-[10px] font-black text-indigo-700 uppercase">Gmeet Avg / Agent (${activeDays}d)</p>
                                 <p class="text-lg font-black text-indigo-950">${droGmeetAvgPerAgent}</p>
                             </div>
                             <div class="bg-purple-50 border border-purple-200 p-2 rounded-lg text-center">
-                                <p class="text-[10px] font-black text-purple-700 uppercase">Cases Avg / Agent</p>
+                                <p class="text-[10px] font-black text-purple-700 uppercase">Cases Avg / Agent (${activeDays}d)</p>
                                 <p class="text-lg font-black text-purple-950">${droCasesAvgPerAgent}</p>
                             </div>
                         </div>
@@ -408,8 +443,8 @@
             let totalAgentsCount = Object.keys(droMap).reduce((sum, dro) => sum + (customAgentCounts[dro] !== undefined ? customAgentCounts[dro] : 5), 0);
             document.getElementById('kpiAgents').textContent = totalAgentsCount;
 
-            let totalGmeetAvgAll = totalAgentsCount > 0 ? (grandTotalGmeet / totalAgentsCount).toFixed(2) : "0.00";
-            let totalCasesAvgAll = totalAgentsCount > 0 ? (grandTotalCases / totalAgentsCount).toFixed(2) : "0.00";
+            let totalGmeetAvgAll = totalAgentsCount > 0 ? (grandTotalGmeet / totalAgentsCount / activeDays).toFixed(2) : "0.00";
+            let totalCasesAvgAll = totalAgentsCount > 0 ? (grandTotalCases / totalAgentsCount / activeDays).toFixed(2) : "0.00";
 
             const totalTr = document.createElement('tr');
             totalTr.className = "navy-header text-white font-black text-base border-t-4 border-gray-900";
