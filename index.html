@@ -3,17 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DRO Regionwise Dashboard</title>
+    <title>Dro's Regionwise Report</title>
     <!-- SheetJS for reading Excel/CSV files -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <!-- Tailwind CSS for modern styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { background-color: #0f1f38; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; }
-        .navy-header { background-color: #0f1f38; }
-        .orange-btn { background-color: #ff7a00; transition: all 0.3s ease; }
-        .orange-btn:hover { background-color: #e06b00; }
-        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2); }
+        body { background-color: #071327; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; }
+        .navy-header { background-color: #0b1d3a; }
+        .hero-box {
+            background: linear-gradient(135deg, #09172e 0%, #0e2449 55%, #09162b 100%);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .upload-pill-wrap {
+            background: rgba(15, 34, 68, 0.72);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+        }
+        .orange-btn { background-color: #ff7a00; transition: all 0.25s ease; }
+        .orange-btn:hover { background-color: #e66a00; }
+        .kpi-card {
+            background: #ffffff;
+            color: #111827;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            border-top: 4px solid #2563eb;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+        }
+        .card-shadow { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
         .logo-white { filter: brightness(0) invert(1); }
         /* Hide number input arrows for a clean pill look */
         input[type=number]::-webkit-inner-spin-button,
@@ -29,41 +46,57 @@
 <body class="min-h-screen pb-12">
 
     <!-- Top Navigation Bar -->
-    <header class="navy-header text-white px-8 py-4 flex flex-wrap justify-between items-center border-b-2 border-blue-800 shadow-lg">
+    <header class="navy-header text-white px-6 md:px-8 py-3.5 flex flex-wrap justify-between items-center border-b border-blue-900/80 shadow-md">
         <div class="flex items-center space-x-4">
-            <img src="https://m-swasth.in/wp-content/uploads/2022/02/m-swasth-new-logo.png" alt="m-swasth Logo" class="h-10 w-auto bg-transparent logo-white">
-            <span class="text-xs bg-blue-900 px-3 py-1.5 rounded-full border border-blue-600 tracking-wide uppercase font-bold">Region Branch Consultation Report Portal</span>
+            <img src="https://m-swasth.in/wp-content/uploads/2022/02/m-swasth-new-logo.png" alt="m-swasth Logo" class="h-9 w-auto bg-transparent logo-white">
         </div>
         <div class="flex items-center gap-3">
-            <label for="fileUpload" class="orange-btn text-white px-5 py-2.5 rounded-xl cursor-pointer font-extrabold text-sm shadow-md inline-flex items-center gap-2">
-                📁 UPLOAD EXCEL / CSV FILE
-            </label>
-            <input type="file" id="fileUpload" accept=".csv, .xlsx, .xls" class="hidden">
-            <span id="fileNameDisplay" class="text-xs bg-blue-900/90 px-3 py-2 rounded-xl border border-blue-600 text-blue-200 hidden font-bold">No file chosen</span>
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="orange-btn text-white px-4 py-2 rounded-lg font-extrabold text-xs tracking-wide uppercase shadow inline-flex items-center gap-1.5">
+                <span>🏠</span> RETURN TO HOME
+            </a>
+            <span id="liveClock" class="text-xs bg-blue-950/90 px-3.5 py-2 rounded-lg border border-blue-700/60 text-blue-200 font-mono font-bold tracking-wider inline-flex items-center gap-1.5">
+                <span>🕒</span> <span id="clockText">--:--:--</span>
+            </span>
         </div>
     </header>
 
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 mt-6">
 
-        <!-- Summary KPI Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white text-gray-800 p-5 rounded-xl card-shadow border-t-4 border-orange-500 border-2 border-gray-300">
-                <p class="text-[12px] font-black text-gray-600 uppercase tracking-wider">TOTAL CASES (CONSULTATION)</p>
-                <h3 id="kpiCases" class="text-3xl font-black text-gray-900 mt-2">0</h3>
+        <!-- Title & Upload Hero Box (Matching 1st Image Style) -->
+        <section class="hero-box rounded-2xl px-6 py-8 md:py-9 mb-6 text-center">
+            <h1 class="text-2xl md:text-4xl font-black tracking-wider uppercase text-white mb-5">
+                Dro's Regionwise Report
+            </h1>
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 upload-pill-wrap px-3.5 py-2.5 rounded-full">
+                <label for="fileUpload" class="orange-btn text-white px-5 py-2 rounded-full cursor-pointer font-extrabold text-xs md:text-sm tracking-wide uppercase shadow inline-flex items-center gap-2">
+                    <span>☁️</span> UPLOAD EXCEL / CSV FILE
+                </label>
+                <input type="file" id="fileUpload" accept=".csv, .xlsx, .xls" class="hidden">
+                <span id="fileNameDisplay" class="text-xs bg-slate-900/90 px-3.5 py-2 rounded-full border border-emerald-400/50 text-emerald-300 font-bold inline-flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                    <span id="fileNameLabel">No file chosen</span>
+                </span>
             </div>
-            <div class="bg-white text-gray-800 p-5 rounded-xl card-shadow border-t-4 border-blue-600 border-2 border-gray-300">
-                <p class="text-[12px] font-black text-gray-600 uppercase tracking-wider">TOTAL GMEET (VIDEO CALL)</p>
-                <h3 id="kpiGmeet" class="text-3xl font-black text-gray-900 mt-2">0</h3>
+        </section>
+
+        <!-- Summary KPI Score Cards (Matching 1st Image Style) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL CASES (CONSULTATION)</p>
+                <h3 id="kpiCases" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">0</h3>
             </div>
-            <div class="bg-white text-gray-800 p-5 rounded-xl card-shadow border-t-4 border-emerald-500 border-2 border-gray-300">
-                <p class="text-[12px] font-black text-gray-600 uppercase tracking-wider">TOTAL CAMP</p>
-                <h3 id="kpiCamp" class="text-3xl font-black text-gray-900 mt-2">0</h3>
+            <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL GMEET (VIDEO CALL)</p>
+                <h3 id="kpiGmeet" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">0</h3>
             </div>
-            <div class="bg-white text-gray-800 p-5 rounded-xl card-shadow border-t-4 border-purple-600 border-2 border-gray-300 bg-gradient-to-br from-white to-purple-50">
-                <p class="text-[12px] font-black text-purple-800 uppercase tracking-wider">TOTAL AGENTS</p>
-                <h3 id="kpiAgents" class="text-3xl font-black text-purple-900 mt-2">26</h3>
-                <p class="text-[12px] text-gray-600 font-bold mt-0.5">Active field agents</p>
+            <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL CAMP</p>
+                <h3 id="kpiCamp" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">0</h3>
+            </div>
+            <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL AGENTS</p>
+                <h3 id="kpiAgents" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">26</h3>
             </div>
         </div>
 
@@ -155,6 +188,16 @@
     </main>
 
     <script>
+        function updateClock() {
+            const now = new Date();
+            const clockEl = document.getElementById('clockText');
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleTimeString('en-US', { hour12: true });
+            }
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
         let globalRawData = [];
         let workingDays = 1;
 
@@ -190,9 +233,7 @@
             const file = e.target.files[0];
             if (!file) return;
 
-            const fileDisplay = document.getElementById('fileNameDisplay');
-            fileDisplay.textContent = file.name;
-            fileDisplay.classList.remove('hidden');
+            document.getElementById('fileNameLabel').textContent = file.name;
 
             const reader = new FileReader();
             const fileName = file.name.toLowerCase();
@@ -464,6 +505,8 @@
 
             document.getElementById('rowCount').textContent = `Showing ${totalRowsDisplayed} regions`;
         }
+
+        renderDashboard();
     </script>
 </body>
 </html>
