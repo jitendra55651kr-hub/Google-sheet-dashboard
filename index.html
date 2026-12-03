@@ -95,18 +95,6 @@
         .logo-white {
             filter: brightness(0) invert(1);
         }
-        /* Frozen Table Header Styling */
-        .report-table-scroll {
-            max-height: 72vh;
-            overflow: auto;
-        }
-        .report-table-scroll thead th {
-            position: sticky;
-            top: 0;
-            z-index: 25;
-            background-color: #0b1936;
-            box-shadow: 0 2px 6px rgba(6, 17, 38, 0.25);
-        }
         /* Hide number input arrows for a clean pill look */
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button {
@@ -238,9 +226,9 @@
                     <span id="rowCount" class="file-status-pill text-xs px-3.5 py-1.5 rounded-full font-bold">Showing 0 regions</span>
                 </div>
             </div>
-            <div class="report-table-scroll">
+            <div class="overflow-x-auto">
                 <table class="w-full border-collapse border border-gray-300 text-center">
-                    <thead class="navy-header text-white uppercase text-xs tracking-wider border-b-2 border-slate-700">
+                    <thead class="navy-header text-white sticky top-0 uppercase text-xs tracking-wider border-b-2 border-gray-400">
                         <tr>
                             <th class="p-4 border border-slate-600 text-center font-black">DRO</th>
                             <th class="p-4 border border-slate-600 text-center font-black">Region name</th>
