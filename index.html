@@ -81,33 +81,6 @@
             color: #ffffff;
             font-weight: 700;
         }
-        /* Sticky Freeze Table Header (works smoothly across window scroll) */
-        .report-table-wrap {
-            overflow-x: auto;
-            overflow-y: visible;
-        }
-        .freeze-thead th {
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            background-color: #0b1936;
-            box-shadow: 0 3px 8px rgba(6, 17, 38, 0.28);
-        }
-        /* Floating Quick Scroll Pill Button */
-        .scroll-jump-btn {
-            background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
-            border: 1.5px solid rgba(147, 197, 253, 0.6);
-            color: #ffffff;
-            box-shadow: 0 10px 24px rgba(11, 25, 54, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(8px);
-            transition: all 0.2s ease;
-        }
-        .scroll-jump-btn:hover {
-            background: linear-gradient(90deg, #ff8811 0%, #ff7300 100%);
-            border-color: #fed7aa;
-            box-shadow: 0 12px 26px rgba(255, 115, 0, 0.42);
-            transform: translateY(-2px);
-        }
         .kpi-card {
             background: #ffffff;
             color: #111827;
@@ -133,7 +106,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="min-h-screen pb-12">
 
     <!-- Top Navigation Bar -->
     <header class="navy-header text-white px-6 md:px-8 py-3.5 flex flex-wrap justify-between items-center border-b border-blue-900/60 shadow-md">
@@ -234,8 +207,8 @@
         </div>
 
         <!-- Report Table Section -->
-        <div id="reportTableCard" class="bg-white text-gray-800 rounded-xl card-shadow border border-gray-300 mb-8">
-            <div class="hero-box text-white px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 rounded-t-xl rounded-b-none border-0">
+        <div class="bg-white text-gray-800 rounded-xl card-shadow overflow-hidden border border-gray-300 mb-8">
+            <div class="hero-box text-white px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 rounded-none border-0">
                 <h3 class="font-black text-sm tracking-wide uppercase">CASHPOR REGION BRANCH CONSULTATION REPORT</h3>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <label for="workingDaysInput" class="orange-btn text-white text-xs px-3.5 py-1.5 rounded-full font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
@@ -253,9 +226,9 @@
                     <span id="rowCount" class="file-status-pill text-xs px-3.5 py-1.5 rounded-full font-bold">Showing 0 regions</span>
                 </div>
             </div>
-            <div class="report-table-wrap rounded-b-xl">
-                <table id="consultationReportTable" class="w-full border-collapse border border-gray-300 text-center">
-                    <thead class="freeze-thead text-white uppercase text-xs tracking-wider border-b-2 border-slate-600">
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-gray-300 text-center">
+                    <thead class="navy-header text-white sticky top-0 uppercase text-xs tracking-wider border-b-2 border-gray-400">
                         <tr>
                             <th class="p-4 border border-slate-600 text-center font-black">DRO</th>
                             <th class="p-4 border border-slate-600 text-center font-black">Region name</th>
@@ -277,7 +250,7 @@
         </div>
 
         <!-- Team Comparison Section -->
-        <div id="teamComparisonSection" class="hero-box p-6 mb-12">
+        <div class="hero-box p-6 mb-12">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-blue-400/20">
                 <h3 class="text-lg font-black text-white uppercase tracking-wider flex items-center gap-2">
                     <span class="text-orange-400">📊</span> Team Workload & Performance Comparison Matrix
@@ -291,18 +264,6 @@
 
     </main>
 
-    <!-- Floating Scroll Button (Bottom Right) -->
-    <button
-        type="button"
-        id="floatingScrollBtn"
-        onclick="toggleTableScroll()"
-        title="Scroll to Table / Top"
-        class="scroll-jump-btn fixed bottom-5 right-5 z-50 rounded-full px-4 py-2.5 text-xs font-black uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
-    >
-        <span id="scrollBtnIcon">↓</span>
-        <span id="scrollBtnText">SCROLL TO TABLE</span>
-    </button>
-
     <script>
         function updateClock() {
             const now = new Date();
@@ -313,37 +274,6 @@
         }
         updateClock();
         setInterval(updateClock, 1000);
-
-        function toggleTableScroll() {
-            const tableEl = document.getElementById('consultationReportTable');
-            if (!tableEl) return;
-            const rect = tableEl.getBoundingClientRect();
-            const isPastTableTop = rect.top < 70;
-
-            if (isPastTableTop) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                const targetY = window.scrollY + rect.top - 12;
-                window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-            }
-        }
-
-        function updateScrollBtnLabel() {
-            const tableEl = document.getElementById('consultationReportTable');
-            const iconEl = document.getElementById('scrollBtnIcon');
-            const textEl = document.getElementById('scrollBtnText');
-            if (!tableEl || !iconEl || !textEl) return;
-
-            const rect = tableEl.getBoundingClientRect();
-            if (rect.top < 70) {
-                iconEl.textContent = '↑';
-                textEl.textContent = 'SCROLL TO TOP';
-            } else {
-                iconEl.textContent = '↓';
-                textEl.textContent = 'SCROLL TO TABLE';
-            }
-        }
-        window.addEventListener('scroll', updateScrollBtnLabel, { passive: true });
 
         let globalRawData = [];
         let workingDays = 1;
@@ -690,7 +620,6 @@
             tbody.appendChild(totalTr);
 
             document.getElementById('rowCount').textContent = `Showing ${totalRowsDisplayed} regions`;
-            updateScrollBtnLabel();
         }
 
         populateRegionDropdown('');
