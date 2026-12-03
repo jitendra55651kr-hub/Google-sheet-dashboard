@@ -49,42 +49,37 @@
             color: #5ce1e6;
             box-shadow: 0 0 12px rgba(34, 184, 207, 0.15);
         }
-        /* Premium Hero Filter Select & Reset Controls */
-        .hero-filter-select {
-            background: rgba(10, 27, 58, 0.72);
-            border: 1px solid rgba(125, 211, 252, 0.28);
-            color: #f8fafc;
-            backdrop-filter: blur(8px);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(3, 10, 24, 0.25);
+        /* Royal Blue Pill Filter Buttons matching image_7a393a.png */
+        .royal-filter-btn {
+            background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+            border: 1.5px solid rgba(147, 197, 253, 0.45);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
             transition: all 0.2s ease;
         }
-        .hero-filter-select:hover {
-            border-color: rgba(255, 136, 17, 0.65);
-            background: rgba(14, 36, 76, 0.85);
+        .royal-filter-btn:hover {
+            background: linear-gradient(90deg, #2563eb 0%, #3b82f6 55%, #60a5fa 100%);
+            border-color: rgba(191, 219, 254, 0.75);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
         }
-        .hero-filter-select:focus {
+        .royal-filter-btn:focus-within,
+        .royal-filter-btn.is-active {
+            background: linear-gradient(90deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
+            border-color: #93c5fd;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.45), 0 8px 20px rgba(29, 78, 216, 0.55);
+        }
+        .royal-filter-select {
+            background: transparent;
+            color: #ffffff;
+            border: none;
             outline: none;
-            border-color: #ff8811;
-            box-shadow: 0 0 0 2px rgba(255, 136, 17, 0.28);
+            cursor: pointer;
         }
-        .hero-filter-select option {
+        .royal-filter-select option {
             background-color: #0b1936;
             color: #ffffff;
             font-weight: 700;
-        }
-        .hero-reset-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: #e2e8f0;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 4px 12px rgba(3, 10, 24, 0.22);
-            transition: all 0.2s ease;
-        }
-        .hero-reset-btn:hover {
-            background: rgba(255, 136, 17, 0.18);
-            border-color: #ff8811;
-            color: #ffffff;
-            transform: translateY(-1px);
         }
         .kpi-card {
             background: #ffffff;
@@ -131,7 +126,7 @@
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 mt-6">
 
-        <!-- Title & Upload Hero Box (Exact Match to Uploaded Image + 3 Hero Filter Controls) -->
+        <!-- Title & Upload Hero Box -->
         <section class="hero-box px-6 py-8 md:py-10 mb-6 text-center">
             <h1 class="text-2xl md:text-[32px] font-black tracking-wide uppercase text-white mb-5 drop-shadow-sm">
                 DRO'S REGIONWISE REPORT
@@ -150,34 +145,42 @@
                 </span>
             </div>
 
-            <!-- 3 Premium Filter & Reset Controls directly under Upload Capsule -->
-            <div class="mt-5 pt-5 border-t border-white/10 max-w-4xl mx-auto">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                    <!-- 1. All DROs Filter -->
-                    <div class="relative">
-                        <select id="filterDro" aria-label="DRO / Team Filter" class="hero-filter-select w-full rounded-full py-2.5 pl-4 pr-9 text-xs md:text-sm font-extrabold tracking-wide cursor-pointer appearance-none">
-                            <option value="">All DROs</option>
+            <!-- 3 Royal Blue Pill Filter Controls matching image_7a393a.png -->
+            <div class="mt-6 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-center">
+                    <!-- 1. All DROs Filter Pill -->
+                    <div id="droPillWrap" class="royal-filter-btn relative rounded-full px-4 py-2.5 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 shrink-0 fill-current text-white/95" viewBox="0 0 24 24">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                        <select id="filterDro" aria-label="DRO / Team Filter" class="royal-filter-select text-xs md:text-sm font-black uppercase tracking-wide pr-5 appearance-none text-center">
+                            <option value="">ALL DROs</option>
                             <option value="Jitendra">Jitendra</option>
                             <option value="Ravi">Ravi</option>
                             <option value="Deepti">Deepti</option>
                             <option value="Shivam">Shivam</option>
                             <option value="Ishant">Ishant</option>
                         </select>
-                        <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-orange-400 text-xs font-black">▼</span>
+                        <span class="pointer-events-none text-[10px] font-black text-blue-100">▼</span>
                     </div>
 
-                    <!-- 2. All Regions Filter -->
-                    <div class="relative">
-                        <select id="filterRegion" aria-label="Region Filter" class="hero-filter-select w-full rounded-full py-2.5 pl-4 pr-9 text-xs md:text-sm font-extrabold tracking-wide cursor-pointer appearance-none">
-                            <option value="">All Regions</option>
+                    <!-- 2. All Regions Filter Pill -->
+                    <div id="regionPillWrap" class="royal-filter-btn relative rounded-full px-4 py-2.5 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 shrink-0 fill-current text-white/95" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <select id="filterRegion" aria-label="Region Filter" class="royal-filter-select text-xs md:text-sm font-black uppercase tracking-wide pr-5 appearance-none text-center">
+                            <option value="">ALL REGIONS</option>
                         </select>
-                        <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-cyan-300 text-xs font-black">▼</span>
+                        <span class="pointer-events-none text-[10px] font-black text-blue-100">▼</span>
                     </div>
 
-                    <!-- 3. Reset Filter Button -->
-                    <button type="button" id="resetBtn" class="hero-reset-btn w-full rounded-full py-2.5 px-5 text-xs md:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer">
-                        <span>↺</span>
-                        <span>Reset Filter</span>
+                    <!-- 3. Reset Filter Pill Button -->
+                    <button type="button" id="resetBtn" class="royal-filter-btn w-full rounded-full py-2.5 px-5 text-xs md:text-sm font-black uppercase tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0 fill-current text-white/95" viewBox="0 0 24 24">
+                            <path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                        </svg>
+                        <span>RESET FILTER</span>
                     </button>
                 </div>
             </div>
@@ -291,6 +294,13 @@
             "Ishant": { regions: ["EAST CHAMPARAN", "MIRZAPUR", "SARAN", "DEOGARH"] }
         };
 
+        function syncFilterPillStates() {
+            const droVal = document.getElementById('filterDro').value;
+            const regVal = document.getElementById('filterRegion').value;
+            document.getElementById('droPillWrap').classList.toggle('is-active', Boolean(droVal));
+            document.getElementById('regionPillWrap').classList.toggle('is-active', Boolean(regVal));
+        }
+
         function getValidDroAndRegion(regionName) {
             if (!regionName) return null;
             const upperReg = String(regionName).toUpperCase().trim().replace(/[\t\r\n]/g, '');
@@ -402,7 +412,7 @@
             }
 
             regionPool.sort();
-            selectRegion.innerHTML = '<option value="">All Regions</option>';
+            selectRegion.innerHTML = '<option value="">ALL REGIONS</option>';
             regionPool.forEach(reg => {
                 const opt = document.createElement('option');
                 opt.value = reg;
@@ -415,6 +425,7 @@
             } else {
                 selectRegion.value = '';
             }
+            syncFilterPillStates();
         }
 
         function updateDropdowns() {
@@ -427,12 +438,16 @@
             renderDashboard();
         });
 
-        document.getElementById('filterRegion').addEventListener('change', renderDashboard);
+        document.getElementById('filterRegion').addEventListener('change', function() {
+            syncFilterPillStates();
+            renderDashboard();
+        });
 
         document.getElementById('resetBtn').addEventListener('click', () => {
             document.getElementById('filterDro').value = '';
             populateRegionDropdown('');
             document.getElementById('filterRegion').value = '';
+            syncFilterPillStates();
             renderDashboard();
         });
 
