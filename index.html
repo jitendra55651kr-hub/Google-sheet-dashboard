@@ -9,29 +9,60 @@
     <!-- Tailwind CSS for modern styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { background-color: #071327; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; }
-        .navy-header { background-color: #0b1d3a; }
+        /* Matching exact light grey-blue page canvas from image */
+        body {
+            background-color: #f4f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #111827;
+        }
+        .navy-header {
+            background-color: #0b1936;
+        }
+        /* Exact Hero Banner Gradient & Shadow matching image_6cb300.png */
         .hero-box {
-            background: linear-gradient(135deg, #09172e 0%, #0e2449 55%, #09162b 100%);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: linear-gradient(90deg, #061126 0%, #0b1c3d 48%, #163775 100%);
+            border-radius: 14px;
+            box-shadow: 0 10px 25px -5px rgba(6, 17, 38, 0.28), 0 4px 10px -2px rgba(6, 17, 38, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
+        /* Translucent outer glass capsule around buttons */
         .upload-pill-wrap {
-            background: rgba(15, 34, 68, 0.72);
-            border: 1px solid rgba(96, 165, 250, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(6px);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
         }
-        .orange-btn { background-color: #ff7a00; transition: all 0.25s ease; }
-        .orange-btn:hover { background-color: #e66a00; }
+        /* Vibrant Orange Upload Button matching image */
+        .orange-btn {
+            background: linear-gradient(180deg, #ff8811 0%, #ff7300 100%);
+            box-shadow: 0 4px 12px rgba(255, 115, 0, 0.35);
+            transition: all 0.2s ease;
+        }
+        .orange-btn:hover {
+            background: linear-gradient(180deg, #ff962b 0%, #e86800 100%);
+            transform: translateY(-1px);
+        }
+        /* Cyan-bordered status pill matching image */
+        .file-status-pill {
+            background: rgba(14, 34, 68, 0.65);
+            border: 1.5px solid #22b8cf;
+            color: #5ce1e6;
+            box-shadow: 0 0 12px rgba(34, 184, 207, 0.15);
+        }
         .kpi-card {
             background: #ffffff;
             color: #111827;
             border-radius: 14px;
-            border: 1px solid #e5e7eb;
-            border-top: 4px solid #2563eb;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #163775;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
         }
-        .card-shadow { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
-        .logo-white { filter: brightness(0) invert(1); }
+        .card-shadow {
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+        .logo-white {
+            filter: brightness(0) invert(1);
+        }
         /* Hide number input arrows for a clean pill look */
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button {
@@ -46,12 +77,12 @@
 <body class="min-h-screen pb-12">
 
     <!-- Top Navigation Bar -->
-    <header class="navy-header text-white px-6 md:px-8 py-3.5 flex flex-wrap justify-between items-center border-b border-blue-900/80 shadow-md">
+    <header class="navy-header text-white px-6 md:px-8 py-3.5 flex flex-wrap justify-between items-center border-b border-blue-900/60 shadow-md">
         <div class="flex items-center space-x-4">
             <img src="https://m-swasth.in/wp-content/uploads/2022/02/m-swasth-new-logo.png" alt="m-swasth Logo" class="h-9 w-auto bg-transparent logo-white">
         </div>
         <div class="flex items-center gap-3">
-            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="orange-btn text-white px-4 py-2 rounded-lg font-extrabold text-xs tracking-wide uppercase shadow inline-flex items-center gap-1.5">
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="orange-btn text-white px-4 py-2 rounded-lg font-extrabold text-xs tracking-wide uppercase inline-flex items-center gap-1.5">
                 <span>🏠</span> RETURN TO HOME
             </a>
             <span id="liveClock" class="text-xs bg-blue-950/90 px-3.5 py-2 rounded-lg border border-blue-700/60 text-blue-200 font-mono font-bold tracking-wider inline-flex items-center gap-1.5">
@@ -63,52 +94,55 @@
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 mt-6">
 
-        <!-- Title & Upload Hero Box (Matching 1st Image Style) -->
-        <section class="hero-box rounded-2xl px-6 py-8 md:py-9 mb-6 text-center">
-            <h1 class="text-2xl md:text-4xl font-black tracking-wider uppercase text-white mb-5">
-                Dro's Regionwise Report
+        <!-- Title & Upload Hero Box (Exact Match to Uploaded Image) -->
+        <section class="hero-box px-6 py-8 md:py-10 mb-6 text-center">
+            <h1 class="text-2xl md:text-[32px] font-black tracking-wide uppercase text-white mb-5 drop-shadow-sm">
+                DRO'S REGIONWISE REPORT
             </h1>
-            <div class="inline-flex flex-wrap items-center justify-center gap-3 upload-pill-wrap px-3.5 py-2.5 rounded-full">
-                <label for="fileUpload" class="orange-btn text-white px-5 py-2 rounded-full cursor-pointer font-extrabold text-xs md:text-sm tracking-wide uppercase shadow inline-flex items-center gap-2">
-                    <span>☁️</span> UPLOAD EXCEL / CSV FILE
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 upload-pill-wrap p-2 rounded-full">
+                <label for="fileUpload" class="orange-btn text-white px-5 py-2.5 rounded-full cursor-pointer font-extrabold text-xs md:text-sm tracking-wide uppercase inline-flex items-center gap-2">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                    </svg>
+                    <span>UPLOAD EXCEL / CSV FILE</span>
                 </label>
                 <input type="file" id="fileUpload" accept=".csv, .xlsx, .xls" class="hidden">
-                <span id="fileNameDisplay" class="text-xs bg-slate-900/90 px-3.5 py-2 rounded-full border border-emerald-400/50 text-emerald-300 font-bold inline-flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                <span id="fileNameDisplay" class="file-status-pill text-xs md:text-sm px-4 py-2 rounded-full font-semibold inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399] inline-block"></span>
                     <span id="fileNameLabel">No file chosen</span>
                 </span>
             </div>
         </section>
 
-        <!-- Summary KPI Score Cards (Matching 1st Image Style) -->
+        <!-- Summary KPI Score Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
-                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL CASES (CONSULTATION)</p>
-                <h3 id="kpiCases" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">0</h3>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL CASES (CONSULTATION)</p>
+                <h3 id="kpiCases" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">0</h3>
             </div>
             <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
-                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL GMEET (VIDEO CALL)</p>
-                <h3 id="kpiGmeet" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">0</h3>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL GMEET (VIDEO CALL)</p>
+                <h3 id="kpiGmeet" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">0</h3>
             </div>
             <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
-                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL CAMP</p>
-                <h3 id="kpiCamp" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">0</h3>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL CAMP</p>
+                <h3 id="kpiCamp" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">0</h3>
             </div>
             <div class="kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
-                <p class="text-[11px] font-black text-gray-600 uppercase tracking-wider leading-snug">TOTAL AGENTS</p>
-                <h3 id="kpiAgents" class="text-3xl md:text-4xl font-black text-gray-900 mt-2.5 tracking-tight">26</h3>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL AGENTS</p>
+                <h3 id="kpiAgents" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">26</h3>
             </div>
         </div>
 
         <!-- Filters Section -->
-        <div class="bg-white text-gray-800 p-6 rounded-xl card-shadow mb-6 border-2 border-gray-300">
+        <div class="bg-white text-gray-800 p-6 rounded-xl card-shadow mb-6 border border-gray-200">
             <h2 class="text-base font-black text-gray-900 mb-4 flex items-center gap-2">
-                <span class="text-purple-600">⚡</span> Interactive Filters
+                <span class="text-orange-500">⚡</span> Interactive Filters
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase mb-1">DRO / Team Filter</label>
-                    <select id="filterDro" class="w-full border-2 border-gray-400 rounded-lg p-2.5 bg-orange-50/80 font-bold text-orange-950 focus:ring-2 focus:ring-orange-500 text-sm">
+                    <label class="block text-xs font-black text-gray-600 uppercase mb-1">DRO / Team Filter</label>
+                    <select id="filterDro" class="w-full border border-gray-300 rounded-lg p-2.5 bg-orange-50/70 font-bold text-orange-950 focus:ring-2 focus:ring-orange-500 focus:outline-none text-sm">
                         <option value="">All DROs (Teams)</option>
                         <option value="Jitendra">Jitendra</option>
                         <option value="Ravi">Ravi</option>
@@ -118,23 +152,23 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-black text-gray-700 uppercase mb-1">Region Filter</label>
-                    <select id="filterRegion" class="w-full border-2 border-gray-400 rounded-lg p-2.5 bg-gray-50 font-bold text-gray-800 focus:ring-2 focus:ring-orange-500 text-sm">
+                    <label class="block text-xs font-black text-gray-600 uppercase mb-1">Region Filter</label>
+                    <select id="filterRegion" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 font-bold text-gray-800 focus:ring-2 focus:ring-orange-500 focus:outline-none text-sm">
                         <option value="">All Regions</option>
                     </select>
                 </div>
                 <div class="flex items-end">
-                    <button id="resetBtn" class="w-full bg-gray-200 text-gray-800 text-xs font-black px-4 py-2.5 rounded-lg hover:bg-gray-300 uppercase transition-colors border-2 border-gray-400">Reset Filters</button>
+                    <button id="resetBtn" class="w-full bg-slate-100 text-slate-800 text-xs font-black px-4 py-2.5 rounded-lg hover:bg-slate-200 uppercase transition-colors border border-slate-300">Reset Filters</button>
                 </div>
             </div>
         </div>
 
         <!-- Report Table Section -->
-        <div class="bg-white text-gray-800 rounded-xl card-shadow overflow-hidden border-2 border-gray-800 mb-8">
-            <div class="navy-header text-white px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 border-b-2 border-blue-800">
+        <div class="bg-white text-gray-800 rounded-xl card-shadow overflow-hidden border border-gray-300 mb-8">
+            <div class="hero-box text-white px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 rounded-none border-0">
                 <h3 class="font-black text-sm tracking-wide uppercase">CASHPOR REGION BRANCH CONSULTATION REPORT</h3>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <label for="workingDaysInput" class="orange-btn text-white text-xs px-3.5 py-1.5 rounded-full border border-orange-300 font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow">
+                    <label for="workingDaysInput" class="orange-btn text-white text-xs px-3.5 py-1.5 rounded-full font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
                         <span>NO. OF WORKING DAYS:</span>
                         <input
                             type="number"
@@ -146,39 +180,39 @@
                             class="w-11 text-center font-black bg-white text-gray-900 rounded-full px-1.5 py-0.5 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-200"
                         >
                     </label>
-                    <span id="rowCount" class="text-xs bg-blue-900 px-3.5 py-1.5 rounded-full text-blue-200 border border-blue-500 font-bold">Showing 0 regions</span>
+                    <span id="rowCount" class="file-status-pill text-xs px-3.5 py-1.5 rounded-full font-bold">Showing 0 regions</span>
                 </div>
             </div>
             <div class="overflow-x-auto">
-                <table class="w-full border-collapse border-2 border-gray-800 text-center">
-                    <thead class="navy-header text-white sticky top-0 uppercase text-xs tracking-wider border-b-2 border-gray-800">
+                <table class="w-full border-collapse border border-gray-300 text-center">
+                    <thead class="navy-header text-white sticky top-0 uppercase text-xs tracking-wider border-b-2 border-gray-400">
                         <tr>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">DRO</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">Region name</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">camp count</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">gmeet count</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">Total camp</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">Total Gmeet</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">Total cases</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">No. Of Agent</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">Total Gmeet avg. per agent</th>
-                            <th class="p-4 border-2 border-gray-800 text-center font-black">Total Cases avg. per agent</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">DRO</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">Region name</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">camp count</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">gmeet count</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">Total camp</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">Total Gmeet</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">Total cases</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">No. Of Agent</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">Total Gmeet avg. per agent</th>
+                            <th class="p-4 border border-slate-600 text-center font-black">Total Cases avg. per agent</th>
                         </tr>
                     </thead>
-                    <tbody id="reportTableBody" class="divide-y-2 divide-gray-800 text-base font-bold bg-white text-gray-900">
+                    <tbody id="reportTableBody" class="divide-y divide-gray-300 text-base font-bold bg-white text-gray-900">
                         <!-- Dynamically populated rows -->
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- High-Tech Team Comparison Section -->
-        <div class="bg-navy-900 bg-[#0f1f38] border-2 border-blue-800 rounded-xl p-6 card-shadow mb-12">
-            <div class="flex items-center justify-between mb-6 pb-3 border-b-2 border-blue-900">
-                <h3 class="text-lg font-black text-orange-400 uppercase tracking-wider flex items-center gap-2">
-                    <span>📊</span> Team Workload & Performance Comparison Matrix
+        <!-- Team Comparison Section -->
+        <div class="hero-box p-6 mb-12">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-blue-400/20">
+                <h3 class="text-lg font-black text-white uppercase tracking-wider flex items-center gap-2">
+                    <span class="text-orange-400">📊</span> Team Workload & Performance Comparison Matrix
                 </h3>
-                <span class="text-xs bg-blue-900 px-3 py-1 rounded-full text-blue-200 border border-blue-600 font-bold uppercase">Live Load Analysis</span>
+                <span class="file-status-pill text-xs px-3.5 py-1 rounded-full font-bold uppercase">Live Load Analysis</span>
             </div>
             <div id="teamComparisonContainer" class="grid grid-cols-1 md:grid-cols-5 gap-4">
                 <!-- Dynamically populated comparison cards -->
@@ -413,27 +447,27 @@
                 let droCasesAvgPerAgent = agentCount > 0 ? (droTotalCases / agentCount / activeDays).toFixed(2) : "0.00";
 
                 teamComparisonHTML += `
-                    <div class="bg-white text-gray-900 rounded-xl p-4 border-2 border-gray-300 card-shadow relative overflow-hidden flex flex-col justify-between">
-                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-orange-500 to-indigo-600"></div>
+                    <div class="bg-white text-gray-900 rounded-xl p-4 border border-slate-200 card-shadow relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#ff7a00] to-[#163775]"></div>
                         <div>
-                            <div class="flex justify-between items-center mb-3">
+                            <div class="flex justify-between items-center mb-3 mt-1">
                                 <h4 class="font-black text-base text-gray-900 uppercase">${dro}</h4>
-                                <span class="text-xs bg-purple-100 text-purple-900 px-2 py-0.5 rounded font-black">${agentCount} Agents</span>
+                                <span class="text-xs bg-blue-50 text-[#163775] border border-blue-200 px-2.5 py-0.5 rounded-full font-black">${agentCount} Agents</span>
                             </div>
-                            <div class="space-y-1.5 text-xs font-bold text-gray-700 mb-4 border-b pb-3">
+                            <div class="space-y-1.5 text-xs font-bold text-gray-600 mb-4 border-b border-gray-200 pb-3">
                                 <div class="flex justify-between"><span>Gmeet:</span> <span class="font-black text-gray-900">${droTotalGmeet}</span></div>
                                 <div class="flex justify-between"><span>Camp:</span> <span class="font-black text-gray-900">${droTotalCamp}</span></div>
                                 <div class="flex justify-between"><span>Total Cases:</span> <span class="font-black text-gray-900">${droTotalCases}</span></div>
                             </div>
                         </div>
                         <div class="space-y-2">
-                            <div class="bg-indigo-50 border border-indigo-200 p-2 rounded-lg text-center">
-                                <p class="text-[10px] font-black text-indigo-700 uppercase">Gmeet Avg / Agent (${activeDays}d)</p>
-                                <p class="text-lg font-black text-indigo-950">${droGmeetAvgPerAgent}</p>
+                            <div class="bg-sky-50 border border-sky-200 p-2 rounded-lg text-center">
+                                <p class="text-[10px] font-black text-sky-800 uppercase">Gmeet Avg / Agent (${activeDays}d)</p>
+                                <p class="text-lg font-black text-sky-950">${droGmeetAvgPerAgent}</p>
                             </div>
-                            <div class="bg-purple-50 border border-purple-200 p-2 rounded-lg text-center">
-                                <p class="text-[10px] font-black text-purple-700 uppercase">Cases Avg / Agent (${activeDays}d)</p>
-                                <p class="text-lg font-black text-purple-950">${droCasesAvgPerAgent}</p>
+                            <div class="bg-orange-50 border border-orange-200 p-2 rounded-lg text-center">
+                                <p class="text-[10px] font-black text-orange-800 uppercase">Cases Avg / Agent (${activeDays}d)</p>
+                                <p class="text-lg font-black text-orange-950">${droCasesAvgPerAgent}</p>
                             </div>
                         </div>
                     </div>
@@ -443,32 +477,32 @@
                     totalRowsDisplayed++;
                     const rData = droMap[dro].regions[reg];
                     const tr = document.createElement('tr');
-                    tr.className = "hover:bg-blue-50 transition-colors border-b-2 border-gray-800 text-gray-900";
+                    tr.className = "hover:bg-blue-50/60 transition-colors border-b border-gray-300 text-gray-900";
 
                     let droCell = '';
                     if (idx === 0) {
-                        droCell = `<td rowspan="${regKeys.length}" class="p-4 border-2 border-gray-800 font-black bg-gray-100 text-gray-900 align-middle text-center">${dro}</td>`;
+                        droCell = `<td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 text-gray-900 align-middle text-center">${dro}</td>`;
                     }
 
                     let summaryCells = '';
                     if (idx === 0) {
                         summaryCells = `
-                            <td rowspan="${regKeys.length}" class="p-4 border-2 border-gray-800 font-black bg-gray-100 align-middle text-center">${droTotalCamp}</td>
-                            <td rowspan="${regKeys.length}" class="p-4 border-2 border-gray-800 font-black bg-gray-100 align-middle text-center">${droTotalGmeet}</td>
-                            <td rowspan="${regKeys.length}" class="p-4 border-2 border-gray-800 font-black bg-gray-100 align-middle text-center">${droTotalCases}</td>
-                            <td rowspan="${regKeys.length}" class="p-4 border-2 border-gray-800 font-black bg-gray-100 align-middle text-center">
-                                <input type="number" min="1" value="${agentCount}" onchange="updateAgentCount('${dro}', this.value)" class="w-16 text-center font-black bg-white border-2 border-gray-500 rounded p-1 focus:ring-2 focus:ring-orange-500">
+                            <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">${droTotalCamp}</td>
+                            <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">${droTotalGmeet}</td>
+                            <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">${droTotalCases}</td>
+                            <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">
+                                <input type="number" min="1" value="${agentCount}" onchange="updateAgentCount('${dro}', this.value)" class="w-16 text-center font-black bg-white border border-gray-400 rounded-lg p-1 focus:ring-2 focus:ring-orange-500 focus:outline-none">
                             </td>
-                            <td rowspan="${regKeys.length}" class="p-4 border-2 border-gray-800 font-black bg-indigo-100 text-indigo-950 align-middle text-center">${droGmeetAvgPerAgent}</td>
-                            <td rowspan="${regKeys.length}" class="p-4 border-2 border-gray-800 font-black bg-purple-100 text-purple-950 align-middle text-center">${droCasesAvgPerAgent}</td>
+                            <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-sky-50 text-sky-950 align-middle text-center">${droGmeetAvgPerAgent}</td>
+                            <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-orange-50 text-orange-950 align-middle text-center">${droCasesAvgPerAgent}</td>
                         `;
                     }
 
                     tr.innerHTML = `
                         ${droCell}
-                        <td class="p-4 border-2 border-gray-800 font-black text-gray-900 text-center">${reg}</td>
-                        <td class="p-4 border-2 border-gray-800 font-mono font-black text-center">${rData.campConsul}</td>
-                        <td class="p-4 border-2 border-gray-800 font-mono font-black text-center">${rData.clinicVideo}</td>
+                        <td class="p-4 border border-gray-300 font-black text-gray-900 text-center">${reg}</td>
+                        <td class="p-4 border border-gray-300 font-mono font-black text-center">${rData.campConsul}</td>
+                        <td class="p-4 border border-gray-300 font-mono font-black text-center">${rData.clinicVideo}</td>
                         ${summaryCells}
                     `;
                     tbody.appendChild(tr);
@@ -488,18 +522,18 @@
             let totalCasesAvgAll = totalAgentsCount > 0 ? (grandTotalCases / totalAgentsCount / activeDays).toFixed(2) : "0.00";
 
             const totalTr = document.createElement('tr');
-            totalTr.className = "navy-header text-white font-black text-base border-t-4 border-gray-900";
+            totalTr.className = "navy-header text-white font-black text-base border-t-2 border-slate-700";
             totalTr.innerHTML = `
-                <td class="p-4 border-2 border-gray-800 text-center font-black">TOTAL</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black"></td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${grandTotalCamp}</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${grandTotalGmeet}</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${grandTotalCamp}</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${grandTotalGmeet}</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${grandTotalCases}</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${totalAgentsCount}</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${totalGmeetAvgAll}</td>
-                <td class="p-4 border-2 border-gray-800 text-center font-black">${totalCasesAvgAll}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">TOTAL</td>
+                <td class="p-4 border border-slate-600 text-center font-black"></td>
+                <td class="p-4 border border-slate-600 text-center font-black">${grandTotalCamp}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">${grandTotalGmeet}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">${grandTotalCamp}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">${grandTotalGmeet}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">${grandTotalCases}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">${totalAgentsCount}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">${totalGmeetAvgAll}</td>
+                <td class="p-4 border border-slate-600 text-center font-black">${totalCasesAvgAll}</td>
             `;
             tbody.appendChild(totalTr);
 
