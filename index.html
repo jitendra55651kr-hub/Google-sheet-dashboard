@@ -438,6 +438,28 @@
           </div>
         </div>
       </div>
+
+      <!-- CARD 5 -->
+      <div class="card-3d-wrapper">
+        <div class="portal-card-3d" style="background: linear-gradient(145deg, #0f172a, #1e3a8a); border-color: rgba(255,255,255,0.1);">
+          <div>
+            <div class="card-top">
+              <span class="card-badge" style="background: rgba(255,255,255,0.1); color: #fbbf24; border-color: rgba(251,191,36,0.3);">Unit 2 • Regional</span>
+              <div class="card-icon-bubble" style="background: #0f172a; color: #fbbf24; border-color: #fbbf24;"><i class="fa-solid fa-map-location-dot"></i></div>
+            </div>
+            <div class="card-body">
+              <h3 style="color: #ffffff;">Regionwise Analysis</h3>
+            </div>
+          </div>
+          <div class="card-actions">
+            <label class="btn-upload-direct">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Upload Regionwise Csv</span>
+              <input type="file" accept=".xlsx, .xls, .csv" style="display:none;" onchange="handleDirectUpload(event, 'd6')">
+            </label>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -1742,6 +1764,40 @@
   </section>
 
   <!-- =========================================================================
+        DASHBOARD 6: REGIONWISE ANALYSIS
+        ======================================================================== -->
+  <section id="dashboard6View" class="dashboard-view-container">
+    <div class="view-control-bar">
+      <div class="view-control-title">
+        <i class="fa-solid fa-map-location-dot text-amber-600 text-2xl"></i>
+        <h2>DASHBOARD 6: REGIONWISE ANALYSIS — UNIT 2</h2>
+      </div>
+      <button type="button" class="btn-back-hub" onclick="switchView('hub')">
+        <i class="fa-solid fa-arrow-left"></i> Return to Portal Hub
+      </button>
+    </div>
+
+    <div class="d6-wrapper">
+      <header class="d1-header">
+        <h1 class="d1-h1">REGIONWISE ANALYSIS</h1>
+        <div class="d1-upload-container">
+          <label for="d6FileInput" class="d1-custom-file-upload">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Excel / CSV File
+          </label>
+          <input type="file" id="d6FileInput" accept=".csv, .xlsx, .xls" style="display:none;" onchange="handleD6FileDirect(event.target.files[0])">
+          <div class="d1-file-badge" id="d6FileBadge">
+            <span class="file-dot"></span>
+            <span id="d6FileName">No file chosen</span>
+          </div>
+        </div>
+      </header>
+      <div id="d6ContentContainer" class="card-3d" style="text-align:center; padding:40px;">
+        <p style="font-size:16px; font-weight:700; color:#475569;">Regionwise Analysis CSV / Excel file upload karein.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
         COMPLETE JAVASCRIPT ENGINE
         ======================================================================== -->
   <script>
@@ -1760,6 +1816,7 @@
       document.getElementById('dashboard2View').classList.remove('active-view');
       document.getElementById('dashboard3View').classList.remove('active-view');
       document.getElementById('dashboard5View').classList.remove('active-view');
+      document.getElementById('dashboard6View').classList.remove('active-view');
 
       if (viewId === 'hub') {
         document.getElementById('masterPortalHub').style.display = 'block';
@@ -1772,6 +1829,8 @@
         document.getElementById('dashboard3View').classList.add('active-view');
       } else if (viewId === 'd5') {
         document.getElementById('dashboard5View').classList.add('active-view');
+      } else if (viewId === 'd6') {
+        document.getElementById('dashboard6View').classList.add('active-view');
       }
     }
 
@@ -1790,7 +1849,15 @@
         handleD3FileDirect(file);
       } else if (targetDashboard === 'd5') {
         handleD5FileDirect(file);
+      } else if (targetDashboard === 'd6') {
+        handleD6FileDirect(file);
       }
+    }
+
+    function handleD6FileDirect(file) {
+      if (!file) return;
+      document.getElementById('d6FileName').innerText = file.name;
+      document.getElementById('d6FileBadge').classList.add('active');
     }
 
     /* =========================================================================
