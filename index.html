@@ -1764,13 +1764,13 @@
   </section>
 
   <!-- =========================================================================
-        DASHBOARD 6: REGIONWISE ANALYSIS
+        DASHBOARD 6: DRO'S REGIONWISE REPORT (5TH CARD VIEW)
         ======================================================================== -->
   <section id="dashboard6View" class="dashboard-view-container">
     <div class="view-control-bar">
       <div class="view-control-title">
         <i class="fa-solid fa-map-location-dot text-amber-600 text-2xl"></i>
-        <h2>DASHBOARD 6: REGIONWISE ANALYSIS — UNIT 2</h2>
+        <h2>DASHBOARD 6: DRO'S REGIONWISE REPORT</h2>
       </div>
       <button type="button" class="btn-back-hub" onclick="switchView('hub')">
         <i class="fa-solid fa-arrow-left"></i> Return to Portal Hub
@@ -1778,21 +1778,223 @@
     </div>
 
     <div class="d6-wrapper">
-      <header class="d1-header">
-        <h1 class="d1-h1">REGIONWISE ANALYSIS</h1>
-        <div class="d1-upload-container">
-          <label for="d6FileInput" class="d1-custom-file-upload">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Excel / CSV File
+      <style>
+        .d6-navy-header {
+          background-color: #0b1936;
+        }
+        .d6-hero-box {
+          background: linear-gradient(90deg, #061126 0%, #0b1c3d 48%, #163775 100%);
+          border-radius: 14px;
+          box-shadow: 0 10px 25px -5px rgba(6, 17, 38, 0.28), 0 4px 10px -2px rgba(6, 17, 38, 0.15);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .d6-upload-pill-wrap {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          backdrop-filter: blur(6px);
+          box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+        }
+        .d6-orange-btn {
+          background: linear-gradient(180deg, #ff8811 0%, #ff7300 100%);
+          box-shadow: 0 4px 12px rgba(255, 115, 0, 0.35);
+          transition: all 0.2s ease;
+        }
+        .d6-orange-btn:hover {
+          background: linear-gradient(180deg, #ff962b 0%, #e86800 100%);
+          transform: translateY(-1px);
+        }
+        .d6-file-status-pill {
+          background: rgba(14, 34, 68, 0.65);
+          border: 1.5px solid #22b8cf;
+          color: #5ce1e6;
+          box-shadow: 0 0 12px rgba(34, 184, 207, 0.15);
+        }
+        .d6-royal-filter-btn {
+          background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+          border: 1.5px solid rgba(147, 197, 253, 0.45);
+          color: #ffffff;
+          box-shadow: 0 6px 16px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          transition: all 0.2s ease;
+        }
+        .d6-royal-filter-btn:hover {
+          background: linear-gradient(90deg, #2563eb 0%, #3b82f6 55%, #60a5fa 100%);
+          border-color: rgba(191, 219, 254, 0.75);
+          box-shadow: 0 8px 20px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+          transform: translateY(-1px);
+        }
+        .d6-royal-filter-btn:focus-within,
+        .d6-royal-filter-btn.is-active {
+          background: linear-gradient(90deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
+          border-color: #93c5fd;
+          box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.45), 0 8px 20px rgba(29, 78, 216, 0.55);
+        }
+        .d6-royal-filter-select {
+          background: transparent;
+          color: #ffffff;
+          border: none;
+          outline: none;
+          cursor: pointer;
+        }
+        .d6-royal-filter-select option {
+          background-color: #0b1936;
+          color: #ffffff;
+          font-weight: 700;
+        }
+        .d6-kpi-card {
+          background: #ffffff;
+          color: #111827;
+          border-radius: 14px;
+          border: 1px solid #e2e8f0;
+          border-top: 4px solid #163775;
+          box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+        }
+        .d6-card-shadow {
+          box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+        .d6-wrapper input[type=number]::-webkit-inner-spin-button,
+        .d6-wrapper input[type=number]::-webkit-outer-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+        }
+        .d6-wrapper input[type=number] {
+          -moz-appearance: textfield;
+        }
+      </style>
+
+      <!-- Title & Upload Hero Box -->
+      <section class="d6-hero-box px-6 py-8 md:py-10 mb-6 text-center">
+        <h1 class="text-2xl md:text-[32px] font-black tracking-wide uppercase text-white mb-5 drop-shadow-sm">
+          DRO'S REGIONWISE REPORT
+        </h1>
+        <div class="inline-flex flex-wrap items-center justify-center gap-3 d6-upload-pill-wrap p-2 rounded-full">
+          <label for="d6FileUpload" class="d6-orange-btn text-white px-5 py-2.5 rounded-full cursor-pointer font-extrabold text-xs md:text-sm tracking-wide uppercase inline-flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+            </svg>
+            <span>UPLOAD EXCEL / CSV FILE</span>
           </label>
-          <input type="file" id="d6FileInput" accept=".csv, .xlsx, .xls" style="display:none;" onchange="handleD6FileDirect(event.target.files[0])">
-          <div class="d1-file-badge" id="d6FileBadge">
-            <span class="file-dot"></span>
-            <span id="d6FileName">No file chosen</span>
+          <input type="file" id="d6FileUpload" accept=".csv, .xlsx, .xls" class="hidden">
+          <span id="d6FileNameDisplay" class="d6-file-status-pill text-xs md:text-sm px-4 py-2 rounded-full font-semibold inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399] inline-block"></span>
+            <span id="d6FileNameLabel">No file chosen</span>
+          </span>
+        </div>
+
+        <!-- 3 Royal Blue Pill Filter Controls -->
+        <div class="mt-6 max-w-4xl mx-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-center">
+            <!-- 1. All DROs Filter Pill -->
+            <div id="d6DroPillWrap" class="d6-royal-filter-btn relative rounded-full px-4 py-2.5 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0 fill-current text-white/95" viewBox="0 0 24 24">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+              <select id="d6FilterDro" aria-label="DRO / Team Filter" class="d6-royal-filter-select text-xs md:text-sm font-black uppercase tracking-wide pr-5 appearance-none text-center">
+                <option value="">ALL DROs</option>
+                <option value="Jitendra">Jitendra</option>
+                <option value="Ravi">Ravi</option>
+                <option value="Deepti">Deepti</option>
+                <option value="Shivam">Shivam</option>
+                <option value="Ishant">Ishant</option>
+              </select>
+              <span class="pointer-events-none text-[10px] font-black text-blue-100">▼</span>
+            </div>
+
+            <!-- 2. All Regions Filter Pill -->
+            <div id="d6RegionPillWrap" class="d6-royal-filter-btn relative rounded-full px-4 py-2.5 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0 fill-current text-white/95" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <select id="d6FilterRegion" aria-label="Region Filter" class="d6-royal-filter-select text-xs md:text-sm font-black uppercase tracking-wide pr-5 appearance-none text-center">
+                <option value="">ALL REGIONS</option>
+              </select>
+              <span class="pointer-events-none text-[10px] font-black text-blue-100">▼</span>
+            </div>
+
+            <!-- 3. Reset Filter Pill Button -->
+            <button type="button" id="d6ResetBtn" class="d6-royal-filter-btn w-full rounded-full py-2.5 px-5 text-xs md:text-sm font-black uppercase tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0 fill-current text-white/95" viewBox="0 0 24 24">
+                <path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+              </svg>
+              <span>RESET FILTER</span>
+            </button>
           </div>
         </div>
-      </header>
-      <div id="d6ContentContainer" class="card-3d" style="text-align:center; padding:40px;">
-        <p style="font-size:16px; font-weight:700; color:#475569;">Regionwise Analysis CSV / Excel file upload karein.</p>
+      </section>
+
+      <!-- Summary KPI Score Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="d6-kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+          <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL CASES (CONSULTATION)</p>
+          <h3 id="d6KpiCases" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">0</h3>
+        </div>
+        <div class="d6-kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+          <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL GMEET (VIDEO CALL)</p>
+          <h3 id="d6KpiGmeet" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">0</h3>
+        </div>
+        <div class="d6-kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+          <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL CAMP</p>
+          <h3 id="d6KpiCamp" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">0</h3>
+        </div>
+        <div class="d6-kpi-card px-5 py-5 text-center flex flex-col items-center justify-center">
+          <p class="text-[11px] font-black text-gray-500 uppercase tracking-wider leading-snug">TOTAL AGENTS</p>
+          <h3 id="d6KpiAgents" class="text-3xl md:text-4xl font-black text-gray-900 mt-2 tracking-tight">26</h3>
+        </div>
+      </div>
+
+      <!-- Report Table Section -->
+      <div class="bg-white text-gray-800 rounded-xl d6-card-shadow overflow-hidden border border-gray-300 mb-8">
+        <div class="d6-hero-box text-white px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 rounded-none border-0">
+          <h3 class="font-black text-sm tracking-wide uppercase">CASHPOR REGION BRANCH CONSULTATION REPORT</h3>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="d6WorkingDaysInput" class="d6-orange-btn text-white text-xs px-3.5 py-1.5 rounded-full font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
+              <span>NO. OF WORKING DAYS:</span>
+              <input
+                type="number"
+                id="d6WorkingDaysInput"
+                min="1"
+                step="1"
+                value="1"
+                oninput="updateD6WorkingDays(this.value)"
+                class="w-11 text-center font-black bg-white text-gray-900 rounded-full px-1.5 py-0.5 text-xs focus:outline-none focus:ring-2 focus:ring-yellow-200"
+              >
+            </label>
+            <span id="d6RowCount" class="d6-file-status-pill text-xs px-3.5 py-1.5 rounded-full font-bold">Showing 0 regions</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-gray-300 text-center">
+            <thead class="d6-navy-header text-white sticky top-0 uppercase text-xs tracking-wider border-b-2 border-gray-400">
+              <tr>
+                <th class="p-4 border border-slate-600 text-center font-black">DRO</th>
+                <th class="p-4 border border-slate-600 text-center font-black">Region name</th>
+                <th class="p-4 border border-slate-600 text-center font-black">camp count</th>
+                <th class="p-4 border border-slate-600 text-center font-black">gmeet count</th>
+                <th class="p-4 border border-slate-600 text-center font-black">Total camp</th>
+                <th class="p-4 border border-slate-600 text-center font-black">Total Gmeet</th>
+                <th class="p-4 border border-slate-600 text-center font-black">Total cases</th>
+                <th class="p-4 border border-slate-600 text-center font-black">No. Of Agent</th>
+                <th class="p-4 border border-slate-600 text-center font-black">Total Gmeet avg. per agent</th>
+                <th class="p-4 border border-slate-600 text-center font-black">Total Cases avg. per agent</th>
+              </tr>
+            </thead>
+            <tbody id="d6ReportTableBody" class="divide-y divide-gray-300 text-base font-bold bg-white text-gray-900">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Team Comparison Section -->
+      <div class="d6-hero-box p-6 mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-blue-400/20">
+          <h3 class="text-lg font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="text-orange-400"><i class="fa-solid fa-chart-column"></i></span> Team Workload & Performance Comparison Matrix
+          </h3>
+          <span class="d6-file-status-pill text-xs px-3.5 py-1 rounded-full font-bold uppercase">Live Load Analysis</span>
+        </div>
+        <div id="d6TeamComparisonContainer" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <!-- Dynamically populated comparison cards -->
+        </div>
       </div>
     </div>
   </section>
@@ -1852,12 +2054,6 @@
       } else if (targetDashboard === 'd6') {
         handleD6FileDirect(file);
       }
-    }
-
-    function handleD6FileDirect(file) {
-      if (!file) return;
-      document.getElementById('d6FileName').innerText = file.name;
-      document.getElementById('d6FileBadge').classList.add('active');
     }
 
     /* =========================================================================
@@ -4414,6 +4610,364 @@
       }
       document.getElementById('d5TableContainer').style.display = 'block';
     }
+
+
+    /* =========================================================================
+        DASHBOARD 6 ENGINE (Dro's Regionwise Report - 5th Card)
+        ======================================================================== */
+    let d6GlobalRawData = [];
+    let d6WorkingDays = 1;
+
+    let d6CustomAgentCounts = {
+      "Jitendra": 5,
+      "Ravi": 4,
+      "Deepti": 6,
+      "Shivam": 5,
+      "Ishant": 6
+    };
+
+    const d6DroConfigs = {
+      "Jitendra": { regions: ["BILASPUR", "JASHPUR", "SIWAN"] },
+      "Ravi": { regions: ["CHANDAULI", "GIRIDIH", "SATNA"] },
+      "Deepti": { regions: ["BALLIA", "RAIGARH", "TIKAMGARH"] },
+      "Shivam": { regions: ["KAIMUR ROHTAS", "MADHEPURA", "MUZAFFARPUR", "SARGUJA"] },
+      "Ishant": { regions: ["EAST CHAMPARAN", "MIRZAPUR", "SARAN", "DEOGARH"] }
+    };
+
+    function syncD6FilterPillStates() {
+      const droVal = document.getElementById('d6FilterDro').value;
+      const regVal = document.getElementById('d6FilterRegion').value;
+      document.getElementById('d6DroPillWrap').classList.toggle('is-active', Boolean(droVal));
+      document.getElementById('d6RegionPillWrap').classList.toggle('is-active', Boolean(regVal));
+    }
+
+    function getD6ValidDroAndRegion(regionName) {
+      if (!regionName) return null;
+      const upperReg = String(regionName).toUpperCase().trim().replace(/[\t\r\n]/g, '');
+      for (let dro in d6DroConfigs) {
+        const matchedReg = d6DroConfigs[dro].regions.find(r => r.toUpperCase() === upperReg || upperReg.includes(r.toUpperCase()) || r.toUpperCase().includes(upperReg));
+        if (matchedReg) {
+          return { dro: dro, region: matchedReg };
+        }
+      }
+      return null;
+    }
+
+    document.getElementById('d6FileUpload').addEventListener('change', function(e) {
+      if (e.target.files[0]) handleD6FileDirect(e.target.files[0]);
+    });
+
+    function handleD6FileDirect(file) {
+      if (!file) return;
+
+      document.getElementById('d6FileNameLabel').textContent = file.name;
+
+      const reader = new FileReader();
+      const fileName = file.name.toLowerCase();
+
+      if (fileName.endsWith('.csv')) {
+        reader.readAsText(file, 'UTF-8');
+      } else {
+        reader.readAsArrayBuffer(file);
+      }
+
+      reader.onload = function(e) {
+        let workbook;
+        try {
+          if (fileName.endsWith('.csv')) {
+            const csvText = e.target.result;
+            workbook = XLSX.read(csvText, { type: 'string' });
+          } else {
+            const data = new Uint8Array(e.target.result);
+            workbook = XLSX.read(data, { type: 'array' });
+          }
+        } catch (err) {
+          alert("Dashboard 6 File reading error: " + err.message);
+          return;
+        }
+
+        const firstSheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheetName];
+        const rawRows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+        let headerIdx = -1;
+        let regionColIdx = 0;
+        let gmeetColIdx = 9;
+        let campColIdx = 7;
+
+        for (let i = 0; i < rawRows.length; i++) {
+          const row = rawRows[i];
+          if (!row) continue;
+          for (let j = 0; j < row.length; j++) {
+            const cellVal = String(row[j] || '').toLowerCase().trim();
+            if (cellVal === 'region') {
+              headerIdx = i;
+              regionColIdx = j;
+            }
+            if (cellVal.includes('clinic_video_consulation') || cellVal === 'video_consulatation' || cellVal.includes('gmeet')) {
+              gmeetColIdx = j;
+            }
+            if (cellVal.includes('camp_consulatation') || cellVal.includes('camp_consultation') || cellVal === 'camp') {
+              campColIdx = j;
+            }
+          }
+          if (headerIdx !== -1) break;
+        }
+
+        if (headerIdx === -1) headerIdx = 4;
+
+        d6GlobalRawData = [];
+
+        for (let i = headerIdx + 1; i < rawRows.length; i++) {
+          const row = rawRows[i];
+          if (!row || row.length === 0) continue;
+
+          const regionVal = row[regionColIdx];
+          const clinicVideoVal = Number(row[gmeetColIdx]) || 0;
+          const campConsulVal = Number(row[campColIdx]) || 0;
+
+          const validInfo = getD6ValidDroAndRegion(regionVal);
+          if (validInfo) {
+            d6GlobalRawData.push({
+              Region: validInfo.region,
+              DRO: validInfo.dro,
+              ClinicVideo: clinicVideoVal,
+              CampConsul: campConsulVal
+            });
+          }
+        }
+
+        updateD6Dropdowns();
+        renderD6Dashboard();
+      };
+    }
+
+    function populateD6RegionDropdown(droFilter = '') {
+      const selectRegion = document.getElementById('d6FilterRegion');
+      const currentVal = selectRegion.value;
+
+      let regionPool = [];
+      if (droFilter && d6DroConfigs[droFilter]) {
+        regionPool = [...d6DroConfigs[droFilter].regions];
+      } else {
+        const rawRegions = d6GlobalRawData.map(d => d.Region);
+        const configRegions = Object.values(d6DroConfigs).flatMap(c => c.regions);
+        regionPool = [...new Set([...rawRegions, ...configRegions])];
+      }
+
+      regionPool.sort();
+      selectRegion.innerHTML = '<option value="">ALL REGIONS</option>';
+      regionPool.forEach(reg => {
+        const opt = document.createElement('option');
+        opt.value = reg;
+        opt.textContent = reg;
+        selectRegion.appendChild(opt);
+      });
+
+      if (currentVal && regionPool.includes(currentVal)) {
+        selectRegion.value = currentVal;
+      } else {
+        selectRegion.value = '';
+      }
+      syncD6FilterPillStates();
+    }
+
+    function updateD6Dropdowns() {
+      const selectedDro = document.getElementById('d6FilterDro').value;
+      populateD6RegionDropdown(selectedDro);
+    }
+
+    document.getElementById('d6FilterDro').addEventListener('change', function() {
+      populateD6RegionDropdown(this.value);
+      renderD6Dashboard();
+    });
+
+    document.getElementById('d6FilterRegion').addEventListener('change', function() {
+      syncD6FilterPillStates();
+      renderD6Dashboard();
+    });
+
+    document.getElementById('d6ResetBtn').addEventListener('click', () => {
+      document.getElementById('d6FilterDro').value = '';
+      populateD6RegionDropdown('');
+      document.getElementById('d6FilterRegion').value = '';
+      syncD6FilterPillStates();
+      renderD6Dashboard();
+    });
+
+    function updateD6WorkingDays(val) {
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed) && parsed > 0) {
+        d6WorkingDays = parsed;
+      } else {
+        d6WorkingDays = 1;
+      }
+      renderD6Dashboard();
+    }
+
+    function updateD6AgentCount(dro, val) {
+      const parsed = parseInt(val);
+      if (!isNaN(parsed) && parsed > 0) {
+        d6CustomAgentCounts[dro] = parsed;
+      } else {
+        d6CustomAgentCounts[dro] = 1;
+      }
+      renderD6Dashboard();
+    }
+
+    function renderD6Dashboard() {
+      const selectedDro = document.getElementById('d6FilterDro').value;
+      const selectedRegion = document.getElementById('d6FilterRegion').value;
+      const activeDays = d6WorkingDays > 0 ? d6WorkingDays : 1;
+
+      let droMap = {};
+      Object.keys(d6DroConfigs).forEach(dro => {
+        if (!selectedDro || selectedDro === dro) {
+          droMap[dro] = { regions: {} };
+          d6DroConfigs[dro].regions.forEach(reg => {
+            if (!selectedRegion || selectedRegion === reg) {
+              droMap[dro].regions[reg] = { clinicVideo: 0, campConsul: 0 };
+            }
+          });
+        }
+      });
+
+      d6GlobalRawData.forEach(row => {
+        if (droMap[row.DRO] && droMap[row.DRO].regions[row.Region]) {
+          droMap[row.DRO].regions[row.Region].clinicVideo += row.ClinicVideo;
+          droMap[row.DRO].regions[row.Region].campConsul += row.CampConsul;
+        }
+      });
+
+      const tbody = document.getElementById('d6ReportTableBody');
+      tbody.innerHTML = '';
+
+      let totalRowsDisplayed = 0;
+      let grandTotalGmeet = 0;
+      let grandTotalCamp = 0;
+      let grandTotalCases = 0;
+
+      const sortedDros = Object.keys(droMap).sort();
+      let teamComparisonHTML = '';
+
+      sortedDros.forEach(dro => {
+        const regKeys = Object.keys(droMap[dro].regions).sort();
+        if (regKeys.length === 0) return;
+
+        let droTotalCamp = 0;
+        let droTotalGmeet = 0;
+        let agentCount = d6CustomAgentCounts[dro] !== undefined ? d6CustomAgentCounts[dro] : 5;
+
+        regKeys.forEach(reg => {
+          droTotalCamp += droMap[dro].regions[reg].campConsul;
+          droTotalGmeet += droMap[dro].regions[reg].clinicVideo;
+        });
+
+        let droTotalCases = droTotalCamp + droTotalGmeet;
+
+        grandTotalCamp += droTotalCamp;
+        grandTotalGmeet += droTotalGmeet;
+        grandTotalCases += droTotalCases;
+
+        let droGmeetAvgPerAgent = agentCount > 0 ? (droTotalGmeet / agentCount / activeDays).toFixed(2) : "0.00";
+        let droCasesAvgPerAgent = agentCount > 0 ? (droTotalCases / agentCount / activeDays).toFixed(2) : "0.00";
+
+        teamComparisonHTML += `
+          <div class="bg-white text-gray-900 rounded-xl p-4 border border-slate-200 d6-card-shadow relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#ff7a00] to-[#163775]"></div>
+            <div>
+              <div class="flex justify-between items-center mb-3 mt-1">
+                <h4 class="font-black text-base text-gray-900 uppercase">${dro}</h4>
+                <span class="text-xs bg-blue-50 text-[#163775] border border-blue-200 px-2.5 py-0.5 rounded-full font-black">${agentCount} Agents</span>
+              </div>
+              <div class="space-y-1.5 text-xs font-bold text-gray-600 mb-4 border-b border-gray-200 pb-3">
+                <div class="flex justify-between"><span>Gmeet:</span> <span class="font-black text-gray-900">${droTotalGmeet}</span></div>
+                <div class="flex justify-between"><span>Camp:</span> <span class="font-black text-gray-900">${droTotalCamp}</span></div>
+                <div class="flex justify-between"><span>Total Cases:</span> <span class="font-black text-gray-900">${droTotalCases}</span></div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-sky-50 border border-sky-200 p-2 rounded-lg text-center">
+                <p class="text-[10px] font-black text-sky-800 uppercase">Gmeet Avg / Agent (${activeDays}d)</p>
+                <p class="text-lg font-black text-sky-950">${droGmeetAvgPerAgent}</p>
+              </div>
+              <div class="bg-orange-50 border border-orange-200 p-2 rounded-lg text-center">
+                <p class="text-[10px] font-black text-orange-800 uppercase">Cases Avg / Agent (${activeDays}d)</p>
+                <p class="text-lg font-black text-orange-950">${droCasesAvgPerAgent}</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        regKeys.forEach((reg, idx) => {
+          totalRowsDisplayed++;
+          const rData = droMap[dro].regions[reg];
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-blue-50/60 transition-colors border-b border-gray-300 text-gray-900";
+
+          let droCell = '';
+          if (idx === 0) {
+            droCell = `<td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 text-gray-900 align-middle text-center">${dro}</td>`;
+          }
+
+          let summaryCells = '';
+          if (idx === 0) {
+            summaryCells = `
+              <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">${droTotalCamp}</td>
+              <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">${droTotalGmeet}</td>
+              <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">${droTotalCases}</td>
+              <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-slate-50 align-middle text-center">
+                <input type="number" min="1" value="${agentCount}" onchange="updateD6AgentCount('${dro}', this.value)" class="w-16 text-center font-black bg-white border border-gray-400 rounded-lg p-1 focus:ring-2 focus:ring-orange-500 focus:outline-none">
+              </td>
+              <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-sky-50 text-sky-950 align-middle text-center">${droGmeetAvgPerAgent}</td>
+              <td rowspan="${regKeys.length}" class="p-4 border border-gray-300 font-black bg-orange-50 text-orange-950 align-middle text-center">${droCasesAvgPerAgent}</td>
+            `;
+          }
+
+          tr.innerHTML = `
+            ${droCell}
+            <td class="p-4 border border-gray-300 font-black text-gray-900 text-center">${reg}</td>
+            <td class="p-4 border border-gray-300 font-mono font-black text-center">${rData.campConsul}</td>
+            <td class="p-4 border border-gray-300 font-mono font-black text-center">${rData.clinicVideo}</td>
+            ${summaryCells}
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+
+      document.getElementById('d6TeamComparisonContainer').innerHTML = teamComparisonHTML;
+
+      document.getElementById('d6KpiCases').textContent = grandTotalCases.toLocaleString();
+      document.getElementById('d6KpiGmeet').textContent = grandTotalGmeet.toLocaleString();
+      document.getElementById('d6KpiCamp').textContent = grandTotalCamp.toLocaleString();
+
+      let totalAgentsCount = Object.keys(droMap).reduce((sum, dro) => sum + (d6CustomAgentCounts[dro] !== undefined ? d6CustomAgentCounts[dro] : 5), 0);
+      document.getElementById('d6KpiAgents').textContent = totalAgentsCount;
+
+      let totalGmeetAvgAll = totalAgentsCount > 0 ? (grandTotalGmeet / totalAgentsCount / activeDays).toFixed(2) : "0.00";
+      let totalCasesAvgAll = totalAgentsCount > 0 ? (grandTotalCases / totalAgentsCount / activeDays).toFixed(2) : "0.00";
+
+      const totalTr = document.createElement('tr');
+      totalTr.className = "d6-navy-header text-white font-black text-base border-t-2 border-slate-700";
+      totalTr.innerHTML = `
+        <td class="p-4 border border-slate-600 text-center font-black">TOTAL</td>
+        <td class="p-4 border border-slate-600 text-center font-black"></td>
+        <td class="p-4 border border-slate-600 text-center font-black">${grandTotalCamp}</td>
+        <td class="p-4 border border-slate-600 text-center font-black">${grandTotalGmeet}</td>
+        <td class="p-4 border border-slate-600 text-center font-black">${grandTotalCamp}</td>
+        <td class="p-4 border border-slate-600 text-center font-black">${grandTotalGmeet}</td>
+        <td class="p-4 border border-slate-600 text-center font-black">${grandTotalCases}</td>
+        <td class="p-4 border border-slate-600 text-center font-black">${totalAgentsCount}</td>
+        <td class="p-4 border border-slate-600 text-center font-black">${totalGmeetAvgAll}</td>
+        <td class="p-4 border border-slate-600 text-center font-black">${totalCasesAvgAll}</td>
+      `;
+      tbody.appendChild(totalTr);
+
+      document.getElementById('d6RowCount').textContent = `Showing ${totalRowsDisplayed} regions`;
+    }
+
+    populateD6RegionDropdown('');
+    renderD6Dashboard();
   </script>
 </body>
 </html>
