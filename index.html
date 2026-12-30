@@ -2011,6 +2011,16 @@
     setInterval(updateRoyalClock, 1000);
     updateRoyalClock();
 
+    // Helper: Format Connected FDB with percentage in brackets
+    function fmtConnFdb(conn, fdb) {
+      if (!conn || conn <= 0) return '';
+      if (fdb && fdb > 0) {
+        const pct = Math.round((conn / fdb) * 100);
+        return `${conn} (${pct}%)`;
+      }
+      return `${conn}`;
+    }
+
     // View Navigation Controller
     function switchView(viewId) {
       document.getElementById('masterPortalHub').style.display = 'none';
@@ -2318,7 +2328,7 @@
               <td class="d1-metric-val">${fmt(s.videocall)}</td>
               <td class="d1-metric-val">${fmt(s.chkdoc)}</td>
               <td class="d1-metric-val">${fmt(s.fdb)}</td>
-              <td class="d1-metric-val">${fmt(s.conn_fdb)}</td>
+              <td class="d1-metric-val">${fmtConnFdb(s.conn_fdb, s.fdb)}</td>
               <td class="d1-metric-val">${fmt(s.imm_fdb)}</td>
               <td class="d1-metric-val">${fmt(s.conn_imm_fdb)}</td>
             </tr>
@@ -2713,7 +2723,7 @@
               <td class="d2-metric-val">${fmt(item.campVal)}</td>
               <td class="d2-metric-val">${fmt(item.stats.videocall)}</td>
               <td class="d2-metric-val">${fmt(item.stats.fdb)}</td>
-              <td class="d2-metric-val">${fmt(item.stats.conn_fdb)}</td>
+              <td class="d2-metric-val">${fmtConnFdb(item.stats.conn_fdb, item.stats.fdb)}</td>
               <td class="d2-metric-target">${targetPerAgent.toLocaleString()}</td>
               <td class="d2-metric-achieved">${fmt(item.achievedVal)}</td>
               <td class="d2-metric-prod">${item.prodVal.toFixed(1)}%</td>
@@ -2733,7 +2743,7 @@
             <td style="text-align:center;">${fmtTot(totCamp)}</td>
             <td style="text-align:center;">${fmtTot(totVideo)}</td>
             <td style="text-align:center;">${fmtTot(totFdb)}</td>
-            <td style="text-align:center;">${fmtTot(totConnFdb)}</td>
+            <td style="text-align:center;">${totConnFdb === 0 ? '' : (totFdb > 0 ? `${totConnFdb.toLocaleString()} (${Math.round((totConnFdb / totFdb) * 100)}%)` : totConnFdb.toLocaleString())}</td>
             <td style="text-align:center;">${fmtTot(totTarget)}</td>
             <td style="text-align:center;">${fmtTot(totAch)}</td>
             <td style="text-align:center;">${overallProdPct.toFixed(1)}%</td>
@@ -2802,7 +2812,7 @@
               <td class="d2-metric-val">${fmt(item.campVal)}</td>
               <td class="d2-metric-val">${fmt(item.stats.videocall)}</td>
               <td class="d2-metric-val">${fmt(item.stats.fdb)}</td>
-              <td class="d2-metric-val">${fmt(item.stats.conn_fdb)}</td>
+              <td class="d2-metric-val">${fmtConnFdb(item.stats.conn_fdb, item.stats.fdb)}</td>
               <td class="d2-metric-val">${fmt(item.stats.imm_fdb)}</td>
               <td class="d2-metric-val">${fmt(item.stats.conn_imm_fdb)}</td>
               <td class="d2-metric-target">${targetPerAgent.toLocaleString()}</td>
@@ -2824,7 +2834,7 @@
             <td style="text-align:center;">${fmtTot(totCamp)}</td>
             <td style="text-align:center;">${fmtTot(totVideo)}</td>
             <td style="text-align:center;">${fmtTot(totFdb)}</td>
-            <td style="text-align:center;">${fmtTot(totConnFdb)}</td>
+            <td style="text-align:center;">${totConnFdb === 0 ? '' : (totFdb > 0 ? `${totConnFdb.toLocaleString()} (${Math.round((totConnFdb / totFdb) * 100)}%)` : totConnFdb.toLocaleString())}</td>
             <td style="text-align:center;">${fmtTot(totImm)}</td>
             <td style="text-align:center;">${fmtTot(totConnImm)}</td>
             <td style="text-align:center;">${fmtTot(totTarget)}</td>
@@ -2905,7 +2915,7 @@
                 <td class="d2-metric-val">${fmt(item.campVal)}</td>
                 <td class="d2-metric-val">${fmt(item.stats.videocall)}</td>
                 <td class="d2-metric-val">${fmt(item.stats.fdb)}</td>
-                <td class="d2-metric-val">${fmt(item.stats.conn_fdb)}</td>
+                <td class="d2-metric-val">${fmtConnFdb(item.stats.conn_fdb, item.stats.fdb)}</td>
                 <td class="d2-metric-val">${fmt(item.stats.imm_fdb)}</td>
                 <td class="d2-metric-val">${fmt(item.stats.conn_imm_fdb)}</td>
                 <td class="d2-metric-target">${targetPerAgent.toLocaleString()}</td>
