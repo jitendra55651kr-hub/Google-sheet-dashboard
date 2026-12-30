@@ -2784,13 +2784,12 @@
         list.sort((a, b) => b.achievedVal - a.achievedVal);
 
         let tableRows = '';
-        let totDone = 0, totCamp = 0, totVideo = 0, totFdb = 0, totConnFdb = 0, totImm = 0, totConnImm = 0, totTarget = 0, totAch = 0;
+        let totDone = 0, totCamp = 0, totFdb = 0, totConnFdb = 0, totImm = 0, totConnImm = 0, totTarget = 0, totAch = 0;
 
         list.forEach((item, idx) => {
           gTotAgents++;
           totDone += item.stats.done;
           totCamp += item.campVal;
-          totVideo += item.stats.videocall;
           totFdb += item.stats.fdb;
           totConnFdb += item.stats.conn_fdb;
           totImm += item.stats.imm_fdb;
@@ -2801,14 +2800,15 @@
 
           let iconHtml = idx < 2 && item.achievedVal > 0 ? '🏆' : '';
           const fmt = (v) => v <= 0 ? '' : v;
+          const fmtPct = item.stats.fdb > 0 ? Math.round(item.connFdbPct) + '%' : '';
           tableRows += `
             <tr>
               <td class="d2-agent-name"><span>${item.name}</span> <span>${iconHtml}</span></td>
               <td class="d2-metric-val">${fmt(item.stats.done)}</td>
               <td class="d2-metric-val">${fmt(item.campVal)}</td>
-              <td class="d2-metric-val">${fmt(item.stats.videocall)}</td>
               <td class="d2-metric-val">${fmt(item.stats.fdb)}</td>
               <td class="d2-metric-val">${fmt(item.stats.conn_fdb)}</td>
+              <td class="d2-metric-val">${fmtPct}</td>
               <td class="d2-metric-val">${fmt(item.stats.imm_fdb)}</td>
               <td class="d2-metric-val">${fmt(item.stats.conn_imm_fdb)}</td>
               <td class="d2-metric-target">${targetPerAgent.toLocaleString()}</td>
@@ -2821,6 +2821,7 @@
 
         const overallTarget = gTotAgents * targetPerAgent;
         const overallProdPct = overallTarget > 0 ? ((gTotAchieved / overallTarget) * 100) : 0;
+        const overallConnFdbPct = totFdb > 0 ? Math.round((totConnFdb / totFdb) * 100) + '%' : '';
 
         const fmtTot = (v) => v === 0 ? '' : v.toLocaleString();
         tableRows += `
@@ -2828,9 +2829,9 @@
             <td style="text-align:left; padding-left:12px;">GRAND TOTAL</td>
             <td style="text-align:center;">${fmtTot(totDone)}</td>
             <td style="text-align:center;">${fmtTot(totCamp)}</td>
-            <td style="text-align:center;">${fmtTot(totVideo)}</td>
             <td style="text-align:center;">${fmtTot(totFdb)}</td>
             <td style="text-align:center;">${fmtTot(totConnFdb)}</td>
+            <td style="text-align:center;">${overallConnFdbPct}</td>
             <td style="text-align:center;">${fmtTot(totImm)}</td>
             <td style="text-align:center;">${fmtTot(totConnImm)}</td>
             <td style="text-align:center;">${fmtTot(totTarget)}</td>
@@ -2852,9 +2853,9 @@
                     <th>Pharmacist Name</th>
                     <th>Done Consultation</th>
                     <th>Camp</th>
-                    <th>Clinic Video Call</th>
                     <th>FDB</th>
                     <th>Connected FDB</th>
+                    <th>Connected FDB %</th>
                     <th>IMM FDB</th>
                     <th>Connected IMM FDB</th>
                     <th>Total Target</th>
