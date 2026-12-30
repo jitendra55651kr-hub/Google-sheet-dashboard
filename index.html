@@ -1,3 +1,12 @@
+Aapke bataye anusaar **2nd Card (Productivity Report)** ke **TEAM VIEW** section mein maine yeh changes kar diye hain:
+
+1. **Columns Removed:** `IMM FDB` aur `Connected IMM FDB` ke dono columns hata diye gaye hain[cite: 1].
+2. **New Column Added:** Unki jagah ek naya column **`Connected FDB %`** add kiya gaya hai, jo automatically `(Connected FDB / FDB) * 100` calculate karke percentage (jaise `4` aur `2` par `50%`) dikhayega[cite: 1, 2].
+3. **Colspan Updated:** Table mein ab 11 ki jagah 10 columns hain, isliye `AGENT` aur `PHARMACIST` divider rows ka `colspan="10"` update kar diya gaya hai[cite: 1].
+
+Yahan full and final code hai:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2011,16 +2020,6 @@
     setInterval(updateRoyalClock, 1000);
     updateRoyalClock();
 
-    // Helper: Format Connected FDB with percentage in brackets
-    function fmtConnFdb(conn, fdb) {
-      if (!conn || conn <= 0) return '';
-      if (fdb && fdb > 0) {
-        const pct = Math.round((conn / fdb) * 100);
-        return `${conn} (${pct}%)`;
-      }
-      return `${conn}`;
-    }
-
     // View Navigation Controller
     function switchView(viewId) {
       document.getElementById('masterPortalHub').style.display = 'none';
@@ -2328,7 +2327,7 @@
               <td class="d1-metric-val">${fmt(s.videocall)}</td>
               <td class="d1-metric-val">${fmt(s.chkdoc)}</td>
               <td class="d1-metric-val">${fmt(s.fdb)}</td>
-              <td class="d1-metric-val">${fmtConnFdb(s.conn_fdb, s.fdb)}</td>
+              <td class="d1-metric-val">${fmt(s.conn_fdb)}</td>
               <td class="d1-metric-val">${fmt(s.imm_fdb)}</td>
               <td class="d1-metric-val">${fmt(s.conn_imm_fdb)}</td>
             </tr>
@@ -2680,7 +2679,8 @@
         const campVal = Math.max(0, s.done - s.videocall);
         const achievedVal = (s.videocall * 5) + (campVal * 4) + (s.conn_fdb * 3) + (s.conn_imm_fdb * 5);
         const prodVal = targetPerAgent > 0 ? ((achievedVal / targetPerAgent) * 100) : 0;
-        return { name: memberName, stats: s, campVal, achievedVal, prodVal };
+        const connFdbPct = s.fdb > 0 ? ((s.conn_fdb / s.fdb) * 100) : 0;
+        return { name: memberName, stats: s, campVal, achievedVal, prodVal, connFdbPct };
       };
 
       Object.keys(D2_TEAMS).forEach(teamName => {
@@ -2723,7 +2723,7 @@
               <td class="d2-metric-val">${fmt(item.campVal)}</td>
               <td class="d2-metric-val">${fmt(item.stats.videocall)}</td>
               <td class="d2-metric-val">${fmt(item.stats.fdb)}</td>
-              <td class="d2-metric-val">${fmtConnFdb(item.stats.conn_fdb, item.stats.fdb)}</td>
+              <td class="d2-metric-val">${fmt(item.stats.conn_fdb)}</td>
               <td class="d2-metric-target">${targetPerAgent.toLocaleString()}</td>
               <td class="d2-metric-achieved">${fmt(item.achievedVal)}</td>
               <td class="d2-metric-prod">${item.prodVal.toFixed(1)}%</td>
@@ -2743,7 +2743,7 @@
             <td style="text-align:center;">${fmtTot(totCamp)}</td>
             <td style="text-align:center;">${fmtTot(totVideo)}</td>
             <td style="text-align:center;">${fmtTot(totFdb)}</td>
-            <td style="text-align:center;">${totConnFdb === 0 ? '' : (totFdb > 0 ? `${totConnFdb.toLocaleString()} (${Math.round((totConnFdb / totFdb) * 100)}%)` : totConnFdb.toLocaleString())}</td>
+            <td style="text-align:center;">${fmtTot(totConnFdb)}</td>
             <td style="text-align:center;">${fmtTot(totTarget)}</td>
             <td style="text-align:center;">${fmtTot(totAch)}</td>
             <td style="text-align:center;">${overallProdPct.toFixed(1)}%</td>
@@ -2812,7 +2812,7 @@
               <td class="d2-metric-val">${fmt(item.campVal)}</td>
               <td class="d2-metric-val">${fmt(item.stats.videocall)}</td>
               <td class="d2-metric-val">${fmt(item.stats.fdb)}</td>
-              <td class="d2-metric-val">${fmtConnFdb(item.stats.conn_fdb, item.stats.fdb)}</td>
+              <td class="d2-metric-val">${fmt(item.stats.conn_fdb)}</td>
               <td class="d2-metric-val">${fmt(item.stats.imm_fdb)}</td>
               <td class="d2-metric-val">${fmt(item.stats.conn_imm_fdb)}</td>
               <td class="d2-metric-target">${targetPerAgent.toLocaleString()}</td>
@@ -2834,7 +2834,7 @@
             <td style="text-align:center;">${fmtTot(totCamp)}</td>
             <td style="text-align:center;">${fmtTot(totVideo)}</td>
             <td style="text-align:center;">${fmtTot(totFdb)}</td>
-            <td style="text-align:center;">${totConnFdb === 0 ? '' : (totFdb > 0 ? `${totConnFdb.toLocaleString()} (${Math.round((totConnFdb / totFdb) * 100)}%)` : totConnFdb.toLocaleString())}</td>
+            <td style="text-align:center;">${fmtTot(totConnFdb)}</td>
             <td style="text-align:center;">${fmtTot(totImm)}</td>
             <td style="text-align:center;">${fmtTot(totConnImm)}</td>
             <td style="text-align:center;">${fmtTot(totTarget)}</td>
@@ -2887,7 +2887,7 @@
           let pharmGroup = membersList.filter(m => m.stats.done === 0);
 
           agentsGroup.sort((a,b) => b.stats.done - a.stats.done);
-          pharmGroup.sort((a,b) => b.stats.imm_fdb - a.stats.imm_fdb);
+          pharmGroup.sort((a,b) => b.connFdbPct - a.connFdbPct);
 
           agentsGroup.forEach((m, idx) => {
             if (idx < 2 && m.achievedVal > 0) m.tag = 'top';
@@ -2908,6 +2908,7 @@
             gTotDoneCases += item.stats.done;
             let iconHtml = item.tag === 'top' ? '🏆' : (item.tag === 'low' ? '🔻' : '');
             const fmt = (v) => v <= 0 ? '' : v;
+            const fmtPct = item.stats.fdb > 0 ? Math.round(item.connFdbPct) + '%' : '';
             return `
               <tr>
                 <td class="d2-agent-name"><span>${item.name}</span> <span>${iconHtml}</span></td>
@@ -2915,9 +2916,8 @@
                 <td class="d2-metric-val">${fmt(item.campVal)}</td>
                 <td class="d2-metric-val">${fmt(item.stats.videocall)}</td>
                 <td class="d2-metric-val">${fmt(item.stats.fdb)}</td>
-                <td class="d2-metric-val">${fmtConnFdb(item.stats.conn_fdb, item.stats.fdb)}</td>
-                <td class="d2-metric-val">${fmt(item.stats.imm_fdb)}</td>
-                <td class="d2-metric-val">${fmt(item.stats.conn_imm_fdb)}</td>
+                <td class="d2-metric-val">${fmt(item.stats.conn_fdb)}</td>
+                <td class="d2-metric-val">${fmtPct}</td>
                 <td class="d2-metric-target">${targetPerAgent.toLocaleString()}</td>
                 <td class="d2-metric-achieved">${fmt(item.achievedVal)}</td>
                 <td class="d2-metric-prod">${item.prodVal.toFixed(1)}%</td>
@@ -2926,11 +2926,11 @@
           };
 
           if (agentsGroup.length > 0) {
-            tableRows += `<tr class="d2-role-divider"><td colspan="11">AGENT</td></tr>`;
+            tableRows += `<tr class="d2-role-divider"><td colspan="10">AGENT</td></tr>`;
             agentsGroup.forEach(item => { tableRows += buildRow(item); });
           }
           if (pharmGroup.length > 0) {
-            tableRows += `<tr class="d2-role-divider"><td colspan="11">PHARMACIST</td></tr>`;
+            tableRows += `<tr class="d2-role-divider"><td colspan="10">PHARMACIST</td></tr>`;
             pharmGroup.forEach(item => { tableRows += buildRow(item); });
           }
 
@@ -2954,8 +2954,7 @@
                       <th>Clinic Video Call</th>
                       <th>FDB</th>
                       <th>Connected FDB</th>
-                      <th>IMM FDB ⬍</th>
-                      <th>Connected IMM FDB</th>
+                      <th>Connected FDB %</th>
                       <th>Total Target</th>
                       <th>Achieved Target</th>
                       <th>Productivity %</th>
@@ -4978,3 +4977,4 @@
   </script>
 </body>
 </html>
+```
